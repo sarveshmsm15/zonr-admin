@@ -11,12 +11,12 @@
 <body>
   <div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div>
   <main>
-    <header class="topbar"><a class="brand" href="/admin"><span class="brand-icon">Z</span><span>ZONR<small>Operations · India</small></span></a><div class="header-actions"><span id="session-label" class="badge">Secure access</span><button id="signout" class="quiet" hidden>Sign out</button></div></header>
+    <header class="topbar"><a class="brand" href="./"><span class="brand-icon">Z</span><span>ZONR<small>Operations · India</small></span></a><div class="header-actions"><span id="session-label" class="badge">Secure access</span><button id="signout" class="quiet" hidden>Sign out</button></div></header>
     <section id="access" class="glass access">
       <span class="eyebrow">AUTHORIZED TEAM ACCESS</span><h1>Careful reviews.<br>Confident arrivals.</h1>
       <p class="muted">Sign in to manage ZONR bookings and review the India parking network.</p>
       <form id="signin" method="post" action="https://zonr-admin.netlify.app/api/accounts/login"><label for="email">Admin email</label><input id="email" name="username" type="email" autocomplete="username" required maxlength="254" placeholder="you@company.com"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128"><button type="submit">Sign in securely</button></form>
-      <details id="dev-access"><summary>Local development access</summary><form id="key-signin" method="post" action="/admin"><label for="key">Development admin key</label><input id="key" type="password" autocomplete="off" maxlength="128" placeholder="Local admin key"><button type="submit" class="secondary">Unlock local reviews</button></form></details>
+      <details id="dev-access"><summary>Local development access</summary><form id="key-signin" method="post" action="./"><label for="key">Development admin key</label><input id="key" type="password" autocomplete="off" maxlength="128" placeholder="Local admin key"><button type="submit" class="secondary">Unlock local reviews</button></form></details>
       <p class="fine">Credentials remain in this browser tab’s memory. New admin sessions expire after eight hours. Private documents require authorization.</p>
     </section>
     <p id="error" class="notice error" role="alert" hidden></p><p id="notice" class="notice success" role="status" hidden></p>
