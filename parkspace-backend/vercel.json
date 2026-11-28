@@ -1,0 +1,86 @@
+{
+  "framework": null,
+  "buildCommand": "node -e \"console.log('ZONR static assets and Node API ready')\"",
+  "outputDirectory": "netlify/public",
+  "regions": [
+    "bom1"
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "includeFiles": "{*.js,admin.html,admin.css}",
+      "excludeFiles": "{data/**,test/**,scripts/**,.env*,netlify/public/**}"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/admin",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api"
+    },
+    {
+      "source": "/admin",
+      "destination": "/api"
+    },
+    {
+      "source": "/admin.js",
+      "destination": "/api"
+    },
+    {
+      "source": "/admin.css",
+      "destination": "/api"
+    },
+    {
+      "source": "/r/:path*",
+      "destination": "/api"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/ZONR.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=ZONR.apk"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/internal/background",
+      "schedule": "* * * * *"
+    }
+  ]
+}

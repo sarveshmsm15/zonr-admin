@@ -1,0 +1,24 @@
+# Never upload local data, credentials, tests or generated deployment products.
+node_modules/
+data/
+backups/
+test/
+scripts/
+.env*
+**/.env*
+**/*credentials.env
+**/*.jks
+**/*.keystore
+**/*.p8
+**/*.p12
+**/*.pem
+**/*.key
+**/*.log
+.git/
+.vercel/
+.netlify/
+.local/
+netlify/functions/
+netlify/*.mjs
+Dockerfile
+.dockerignore

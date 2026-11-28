@@ -1,0 +1,26 @@
+{
+  "name": "zonr-backend",
+  "version": "0.2.0",
+  "private": true,
+  "description": "ZONR India parking API",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "test": "node --test test/*.test.js",
+    "dev:database": "node scripts/local-mongodb.js"
+  },
+  "dependencies": {
+    "jose": "^6.2.12",
+    "mongodb": "^6.20.0",
+    "nodemailer": "10.1.7",
+    "qrcode": "1.5.4",
+    "serverless-http": "3.2.0",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "mongodb-memory-server": "^10.2.0"
+  }
+}
